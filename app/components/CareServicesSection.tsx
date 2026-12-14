@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { CARE_SERVICES } from  "../data/careServices";
+import { CARE_SERVICES } from "../data/careServices";
 import { WhatsAppDirectButton } from "./WhatsAppDirectButton";
 export function CareServicesSection() {
   const [selectedId, setSelectedId] = useState<string>(CARE_SERVICES[0].id);
@@ -35,7 +35,7 @@ export function CareServicesSection() {
                 isActive
                   ? "border-[#b57c6a] dark:border-[#d99e8b] shadow-md ring-1 ring-[#b57c6a]/30 dark:ring-[#d99e8b]/25"
                   : "border-[#e6dcd2] dark:border-[#332b26] hover:border-[#c89886] dark:hover:border-[#9e6a59]"
-              }`}
+                }`}
             >
               <div>
                 <h3 className="text-xl font-serif font-semibold text-[#2d241e] dark:text-[#f5ede4] mb-1">
@@ -62,6 +62,7 @@ export function CareServicesSection() {
               <WhatsAppDirectButton
                 label={service.ctaLabel}
                 message={service.whatsappPresetMessage}
+                trackingLocation={`service_${service.id}`}
                 className="w-full bg-[#2f4528] text-[#fbf7f2] hover:bg-[#23351e] dark:bg-[#49683f] dark:text-[#f6faf4] dark:hover:bg-[#3c5733] focus:ring-[#2f4528]"
               />
             </article>

@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { BUSINESS_CONFIG, generateTimeSlots } from  "../config/business";
-import { CARE_SERVICES } from  "../data/careServices";
+import { BUSINESS_CONFIG, generateTimeSlots } from "../config/business";
+import { trackEvent } from "../utils/analytics";
+import { CARE_SERVICES } from "../data/careServices";
 import {
   buildPreferenceWhatsAppUrl,
   isSaturdayIsoDate,
@@ -58,6 +59,11 @@ export function SchedulingPreferenceSection() {
       preferredTime,
     });
 
+    trackEvent("schedule_preference_submit", {
+      care_topic: careTopic,
+      neighborhood: neighborhood,
+      preferred_time: preferredTime,
+    });
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
@@ -91,6 +97,7 @@ export function SchedulingPreferenceSection() {
 
           <WhatsAppDirectButton
             label={`Chamar no WhatsApp • ${BUSINESS_CONFIG.whatsappDisplay}`}
+            trackingLocation="scheduling_direct_box"
             className="w-full bg-[#b57c6a] text-white hover:bg-[#9d6554] dark:bg-[#c68875] dark:text-[#161210] dark:hover:bg-[#d39683] focus:ring-[#b57c6a]"
           />
 

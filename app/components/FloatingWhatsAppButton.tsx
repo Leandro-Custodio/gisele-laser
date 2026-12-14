@@ -2,6 +2,7 @@
 
 import React from "react";
 import { buildDirectWhatsAppUrl } from "../utils/whatsapp";
+import { trackEvent } from "../utils/analytics";
 
 export function FloatingWhatsAppButton() {
   const href = buildDirectWhatsAppUrl();
@@ -13,6 +14,12 @@ export function FloatingWhatsAppButton() {
       rel="noopener noreferrer"
       aria-label="Falar com a Gisele no WhatsApp"
       className="md:hidden fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 rounded-full bg-[#2f4528] text-[#fbf7f2] dark:bg-[#49683f] dark:text-[#f6faf4] px-4 py-3 text-xs font-semibold shadow-lg ring-1 ring-black/10 dark:ring-white/15 active:scale-95 transition"
+      onClick={() =>
+        trackEvent("whatsapp_click", {
+          button_location: "mobile_floating_button",
+          button_label: "WhatsApp Flutuante",
+        })
+      }
     >
       <svg
         aria-hidden="true"
