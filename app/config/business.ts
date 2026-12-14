@@ -11,6 +11,8 @@ export interface BusinessConfig {
   whatsappNumberE164: string; // Somente dígitos com DDI + DDD
   whatsappDisplay: string;
   primaryDomainPlanned: string;
+  instagramHandle: string;
+  instagramUrl: string;
   currentModality: CareModality;
   clinicMode: boolean; // Deixar false até montar a clínica física
   clinicFutureNote: string;
@@ -44,6 +46,8 @@ export const BUSINESS_CONFIG: BusinessConfig = {
   whatsappNumberE164: "5547984817720",
   whatsappDisplay: "(47) 98481-7720",
   primaryDomainPlanned: "https://giselelaser.com.br",
+  instagramHandle: "@enfermeira.gisele.fzc",
+  instagramUrl: "https://www.instagram.com/enfermeira.gisele.fzc/",
   currentModality: "home-care",
   clinicMode: false,
   clinicFutureNote:

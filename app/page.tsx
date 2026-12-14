@@ -5,8 +5,11 @@ import { BUSINESS_CONFIG } from "../app/config/business";
 import { FAQ_ITEMS, PILLARS } from "../app/data/careServices";
 import { WhatsAppDirectButton } from "../app/components/WhatsAppDirectButton";
 import { CareServicesSection } from "../app/components/CareServicesSection";
+import { InstagramSpotlightSection } from "../app/components/InstagramSpotlightSection";
 import { SchedulingPreferenceSection } from "../app/components/SchedulingPreferenceSection";
+import { FloatingWhatsAppButton } from "../app/components/FloatingWhatsAppButton";
 import { ThemeToggle } from "../app/components/ThemeToggle";
+
 export default function HomePage() {
   return (
     <div className="min-h-screen flex flex-col bg-[#f8f3ed] text-[#2d241e] dark:bg-[#14110f] dark:text-[#f5ede4] transition-colors">
@@ -35,6 +38,12 @@ export default function HomePage() {
                 className="hover:text-[#9e6452] dark:hover:text-[#d99e8b]"
               >
                 Cuidados
+              </a>
+              <a
+                href="#instagram"
+                className="hover:text-[#9e6452] dark:hover:text-[#d99e8b]"
+              >
+                Instagram
               </a>
               <a
                 href="#agendar"
@@ -110,22 +119,21 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Sobre a Gisele + Espaço para Foto */}
+        {/* Sobre a Gisele */}
         <section
           id="sobre"
           className="py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-[#e6dcd2] dark:border-[#2c2520]"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-5">
-              {/* Substitua este bloco pela foto real da Gisele em /public/gisele.jpg */}
-
               <div className="aspect-[4/5] rounded-2xl border border-[#dccbc0] dark:border-[#3c322c] bg-[#efe5da] dark:bg-[#211b17] flex flex-col items-center justify-center p-6 text-center">
                 <Image
                   src="/gisele.jpg"
-                  alt="Gisele"
-                  width={600}
-                  height={750}
-                  className="aspect-[4/5] rounded-2xl border border-[#dccbc0] bg-[#efe5da] object-cover"
+                  alt={BUSINESS_CONFIG.professionalName}
+                  width={800}
+                  height={1000}
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="aspect-[4/5] w-full rounded-2xl border border-[#dccbc0] dark:border-[#3c322c] bg-[#efe5da] object-cover mb-3"
                 />
                 <p className="font-serif text-xl text-[#2d241e] dark:text-[#f5ede4] mb-1">
                   {BUSINESS_CONFIG.professionalName}
@@ -160,6 +168,9 @@ export default function HomePage() {
         {/* Áreas de Cuidado */}
         <CareServicesSection />
 
+        {/* Ponte com Instagram @enfermeira.gisele.fzc */}
+        <InstagramSpotlightSection />
+
         {/* Contato Direto + Preferência de Horário */}
         <SchedulingPreferenceSection />
 
@@ -186,16 +197,27 @@ export default function HomePage() {
         </section>
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-[#e6dcd2] dark:border-[#2c2520] bg-[#fffdf9] dark:bg-[#191412] py-8 px-4 sm:px-6 lg:px-8 text-xs text-[#5c4f46] dark:text-[#b8a99e]">
+      {/* Footer (com espaço extra no mobile para o botão flutuante) */}
+      <footer className="border-t border-[#e6dcd2] dark:border-[#2c2520] bg-[#fffdf9] dark:bg-[#191412] pt-8 pb-20 md:pb-8 px-4 sm:px-6 lg:px-8 text-xs text-[#5c4f46] dark:text-[#b8a99e]">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between gap-4">
-          <div>
+          <div className="space-y-1">
             <p className="font-semibold text-[#2d241e] dark:text-[#f5ede4]">
               {BUSINESS_CONFIG.professionalName} • {BUSINESS_CONFIG.coren}
             </p>
             <p>
               Home Care em {BUSINESS_CONFIG.city} - {BUSINESS_CONFIG.state} •
               WhatsApp {BUSINESS_CONFIG.whatsappDisplay}
+            </p>
+            <p>
+              Instagram:{" "}
+              <a
+                href="https://www.instagram.com/enfermeira.gisele.fzc/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-[#9e6452] dark:text-[#df9f8b] hover:underline"
+              >
+                @enfermeira.gisele.fzc
+              </a>
             </p>
           </div>
           <p className="max-w-md">
@@ -204,6 +226,9 @@ export default function HomePage() {
           </p>
         </div>
       </footer>
+
+      {/* Botão flutuante de WhatsApp no celular */}
+      <FloatingWhatsAppButton />
     </div>
   );
 }

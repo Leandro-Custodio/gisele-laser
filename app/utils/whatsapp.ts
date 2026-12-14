@@ -14,7 +14,7 @@ export function buildWhatsAppUrl(message: string): string {
 }
 
 export function buildDirectWhatsAppUrl(customMessage?: string): string {
-  const defaultMsg = `Olá Gisele! Encontrei seu site em ${BUSINESS_CONFIG.city} e gostaria de falar sobre atendimento de laserterapia.`;
+  const defaultMsg = `Olá Gisele! Encontrei seu site e gostaria de saber sobre atendimento domiciliar de laserterapia em ${BUSINESS_CONFIG.city}.`;
   return buildWhatsAppUrl(customMessage ?? defaultMsg);
 }
 
