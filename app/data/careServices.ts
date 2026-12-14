@@ -25,7 +25,7 @@ export const CARE_SERVICES: CareServiceItem[] = [
     ],
     ctaLabel: "Conversar sobre pós-cesárea",
     whatsappPresetMessage:
-      "Olá Gisele! Vi seu site de laserterapia em São Francisco do Sul e gostaria de conversar sobre recuperação pós-cesárea.",
+      "Olá Gisele! Vi seu site de laserterapia e gostaria de conversar sobre recuperação pós-cesárea.",
   },
   {
     id: "cicatrizacao-feridas",
@@ -42,7 +42,7 @@ export const CARE_SERVICES: CareServiceItem[] = [
     ],
     ctaLabel: "Conversar sobre cicatrização de feridas",
     whatsappPresetMessage:
-      "Olá Gisele! Vi seu site em São Francisco do Sul e gostaria de saber mais sobre laserterapia para cicatrização de feridas.",
+      "Olá Gisele! Vi seu site e gostaria de saber mais sobre laserterapia para cicatrização de feridas.",
   },
   {
     id: "suporte-mounjaro",
@@ -67,7 +67,7 @@ export const CARE_SERVICES: CareServiceItem[] = [
     title: "Avaliação Individualizada",
     shortSubtitle: "Cada caso é único — tire suas dúvidas com a especialista",
     summary:
-      "Não sabe se a laserterapia se aplica ao seu caso ou tem dúvidas sobre o atendimento domiciliar em São Francisco do Sul? Fale diretamente para avaliarmos com calma.",
+      "Não sabe se a laserterapia se aplica ao seu caso ou tem dúvidas sobre o atendimento domiciliar? Fale diretamente para avaliarmos com calma.",
     highlights: [
       "Escuta atenta e orientação transparente",
       "Atendimento Home Care em São Francisco do Sul",
