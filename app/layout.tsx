@@ -56,7 +56,7 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "G-H57Z1QGJWB";
+  const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "G-XQFQ51Q79E";
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "MedicalBusiness",
