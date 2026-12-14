@@ -14,8 +14,31 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="pt-BR">
-      <body className="bg-[#f8f3ed] text-[#2d241e] antialiased">
+    <html lang="pt-BR" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function () {
+                try {
+                  var saved = localStorage.getItem("gisele-laser-theme");
+                  var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                  var dark = saved ? saved === "dark" : prefersDark;
+                  var root = document.documentElement;
+                  if (dark) {
+                    root.classList.add("dark");
+                    root.style.colorScheme = "dark";
+                  } else {
+                    root.classList.remove("dark");
+                    root.style.colorScheme = "light";
+                  }
+                } catch (e) {}
+              })();
+            `,
+          }}
+        />
+      </head>
+      <body className="bg-[#f8f3ed] text-[#2d241e] dark:bg-[#14110f] dark:text-[#f5ede4] antialiased transition-colors">
         {children}
       </body>
     </html>
